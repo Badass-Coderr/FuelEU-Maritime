@@ -1,6 +1,8 @@
-import { PrismaClient } from '@prisma/client'
+// Importing the generated Prisma client. Use default import to avoid editor type resolution issues.
+import pkg from '@prisma/client'
+const { PrismaClient } = pkg as any
 
-const prisma = new PrismaClient()
+const prisma: any = new PrismaClient()
 
 async function main() {
   const routes = [

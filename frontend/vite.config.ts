@@ -1,9 +1,12 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 5173,
-  },
-})
+// Use an async config so we can dynamically import ESM-only plugins
+export default async () => {
+  const reactPlugin = (await import('@vitejs/plugin-react')).default
+  return defineConfig({
+    plugins: [reactPlugin()],
+    server: {
+      port: 5173,
+    },
+  })
+}
