@@ -19,9 +19,13 @@ export class PrismaRoutesRepository implements RoutesRepository {
   }
 
   async setBaseline(routeId: string): Promise<Route> {
-    // Unset existing baseline(s)
-    await this.prisma.route.updateMany({ where: { isBaseline: true }, data: { isBaseline: false } })
-    // Set new baseline
+    // Find the route to get its year
+    const target: any = await this.prisma.route.findUnique({ where: { routeId } })
+    if (!target) throw new Error(`Route ${routeId} not found`)
+    const targetYear = target.year
+    // Unset existing baseline(s) for the same year only
+    await this.prisma.route.updateMany({ where: { isBaseline: true, year: targetYear }, data: { isBaseline: false } })
+    // Set new baseline for the route
     const updated: any = await this.prisma.route.update({ where: { routeId }, data: { isBaseline: true } })
     return mapRow(updated)
   }
