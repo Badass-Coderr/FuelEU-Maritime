@@ -20,3 +20,40 @@ model Route {
   isBaseline      Boolean @default(false)
   createdAt       DateTime @default(now())
 }
+
+model BankEntry {
+  id          Int      @id @default(autoincrement())
+  routeId     String?  // nullable for system-level banking
+  year        Int
+  amount      Float    // amount banked (positive for surplus)
+  applied     Boolean  @default(false)
+  reason      String?
+  createdAt   DateTime @default(now())
+  
+  @@index([year])
+  @@index([routeId])
+}
+
+model Pool {
+  id        Int          @id @default(autoincrement())
+  poolId    String       @unique
+  year      Int
+  poolSum   Float
+  createdAt DateTime     @default(now())
+  members   PoolMember[]
+  
+  @@index([year])
+}
+
+model PoolMember {
+  id         Int      @id @default(autoincrement())
+  poolId     String
+  pool       Pool     @relation(fields: [poolId], references: [poolId])
+  routeId    String
+  cb_before  Float
+  cb_after   Float
+  createdAt  DateTime @default(now())
+  
+  @@index([poolId])
+  @@index([routeId])
+}

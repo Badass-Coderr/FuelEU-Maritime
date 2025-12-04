@@ -1,6 +1,7 @@
 import { RoutesRepository } from '../ports/routesRepository'
 
 export const TARGET_GHG_INTENSITY = 89.3368 // gCO2e/MJ
+export const ENERGY_CONTENT_PER_TON = 41000 // MJ per ton of fuel
 
 export type ComparisonRow = {
   routeId: string

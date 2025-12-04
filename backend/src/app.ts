@@ -4,8 +4,16 @@ import { PrismaRoutesRepository } from './adapters/outbound/postgres/routesRepos
 import { GetRoutes } from './core/application/getRoutes'
 import { SetBaseline } from './core/application/setBaseline'
 import { createRoutesController } from './adapters/inbound/http/routesController'
+import { BankingRepository } from './core/ports/bankingRepository'
+import { MemoryBankingRepository } from './adapters/outbound/memory/bankingRepositoryMemory'
+import { BankCredits } from './core/application/bankCredits'
+import { ApplyBankCredits } from './core/application/applyBankCredits'
+import { createBankingController } from './adapters/inbound/http/bankingController'
+import { CreatePool } from './core/application/createPool'
+import { MemoryPoolingRepository } from './adapters/outbound/memory/poolingRepositoryMemory'
+import { createPoolingController } from './adapters/inbound/http/poolingController'
 
-export function createApp(repo: RoutesRepository) {
+export function createApp(repo: RoutesRepository, bankingRepo?: BankingRepository) {
   const app = express()
   app.use(express.json())
   // Simple CORS for dev
@@ -25,6 +33,20 @@ export function createApp(repo: RoutesRepository) {
   const setBaseline = new SetBaseline(repo)
   const routesController = createRoutesController(getRoutes, setBaseline)
   app.use('/', routesController)
+
+  const bankRepo = bankingRepo ?? new MemoryBankingRepository()
+  const bankCredits = new BankCredits(bankRepo)
+  // expose repo on use-case for controller convenience (small demo)
+  ;(bankCredits as any).repo = bankRepo
+  const applyBank = new ApplyBankCredits(bankRepo)
+  ;(applyBank as any).repo = bankRepo
+  const bankingController = createBankingController(bankCredits, applyBank, getRoutes)
+  app.use('/', bankingController)
+
+  const poolingRepo = new MemoryPoolingRepository()
+  const createPool = new CreatePool(poolingRepo, repo)
+  const poolingController = createPoolingController(createPool, getRoutes)
+  app.use('/', poolingController)
 
   return app
 }
