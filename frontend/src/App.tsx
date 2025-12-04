@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import RoutesTab from './adapters/ui/RoutesTab'
 import CompareTab from './adapters/ui/CompareTab'
+import BankingTab from './adapters/ui/BankingTab'
+import PoolsTab from './adapters/ui/PoolsTab'
 
 export default function App() {
   const [tab, setTab] = useState<'routes' | 'compare' | 'banking' | 'pooling'>('routes')
@@ -24,8 +26,8 @@ export default function App() {
       <main className="bg-white p-4 rounded shadow">
         {tab === 'routes' && <RoutesTab />}
         {tab === 'compare' && <CompareTab />}
-        {tab === 'banking' && <div>Banking tab — placeholder</div>}
-        {tab === 'pooling' && <div>Pooling tab — placeholder</div>}
+  {tab === 'banking' && <BankingTab />}
+  {tab === 'pooling' && <PoolsTab />}
       </main>
     </div>
   )

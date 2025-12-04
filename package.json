@@ -1,0 +1,17 @@
+{
+  "name": "varuna_assignment",
+  "version": "1.0.0",
+  "description": "A full-stack TypeScript application for managing shipping route compliance with FuelEU Maritime regulations (EU Regulation 2023/1805). This platform implements **Article 20 (Banking)** and **Article 21 (Pooling)** compliance mechanisms with a hexagonal architecture pattern.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5"
+  }
+}
