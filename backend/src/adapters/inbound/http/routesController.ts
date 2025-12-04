@@ -24,5 +24,20 @@ export function createRoutesController(getRoutes: GetRoutes, setBaseline: SetBas
     }
   })
 
+  router.get('/routes/comparison', async (_req, res) => {
+    try {
+      const { ComputeComparison } = await import('../../../core/application/computeComparison')
+      // Get the current routes list via the GetRoutes use-case
+      const routes = await getRoutes.execute()
+      // Create a tiny repository implementation that returns the already-fetched routes
+      const repoStub = { listAll: async () => routes }
+      const comp = new ComputeComparison(repoStub as any)
+      const rows = await comp.execute()
+      res.json(rows)
+    } catch (err: any) {
+      res.status(500).json({ error: err.message })
+    }
+  })
+
   return router
 }
